@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+
+    <!-- Simple styling -->
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        nav a { margin-right: 10px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+
+    {% if not session.get("user_id") %}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    {% else %}
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

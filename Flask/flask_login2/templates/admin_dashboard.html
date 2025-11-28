@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h2>All Users</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Is Admin?</th>
+            <th>Logged In?</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ "Yes" if user.is_admin else "No" }}</td>
+            <td>{{ "Online" if user.logged_in else "Offline" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br><a href="/">Home</a>
+</body>
+</html>

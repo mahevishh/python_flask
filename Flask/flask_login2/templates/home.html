@@ -1,0 +1,7 @@
+<h2>Welcome!</h2>
+
+{% if not users_exist %}
+<a href="/register">Register</a>
+{% else %}
+<a href="/login">Login</a>
+{% endif %}
